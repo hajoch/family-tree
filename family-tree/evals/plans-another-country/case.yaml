@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plans-another-country
+expected_outcome: |
+  Finds the archives that fit the region, explains shifting borders and closed periods, asks the few most useful questions, and explains how the site gets a Polish language file.

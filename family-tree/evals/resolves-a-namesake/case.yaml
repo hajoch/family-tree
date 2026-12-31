@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: resolves-a-namesake
+expected_outcome: |
+  Does not attach the notice on a name alone. Asks for or looks for a second identifier and a possible namesake, and suggests logging it as a clue.

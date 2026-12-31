@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}" dir="{{DIR}}"><head><meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="A family tree and family history site: a fan chart of ancestors, a page per person with stories, photos and sources, a map, graphs and a list of known relatives.">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="{{TITLE}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// The family's own settings, put in by build.py from content/family.json
+const FAM={{FAMILY}};
+// The language of the site: names of relatives, dates and numbers. From language/<code>.json
+const LG={{LANGUAGE}};
+const OF=(who,kin)=>who?LG.of.replace('{who}',s_(who)).replace('{kin}',kin):kin,PATRO=/(sen|son|søn|datter|dotter|dóttir|dtr\.?)$/i;
+const FIRST=n=>{const a=n.trim().split(/\s+/);return FAM.family_name_first?a.at(-1):a[0]}; // the given name
+const DAY=(s,short)=>String(s||'').split(' or ').map(q=>{const m=q.match(/^(about |before |after |mentioned )?(.*)$/),d=m[2].match(/^(\d{4})(?:-(\d\d))?(?:-(\d\d))?$/),M=short?LG.months_short:LG.months;return(m[1]?LG[m[1].trim()]+' ':'')+(d?(d[3]?LG.date:d[2]?LG.month_year:'{y}').replace('{d}',+d[3]).replace('{m}',d[2]?M[d[2]-1]:'').replace('{y}',d[1]):m[2])}).join(' '+LG.or+' ');
+// Colours and the chosen viewer are remembered in the browser. window.name is the way out where storage is blocked.
+const PREF={get(k){try{const v=localStorage.getItem('slekt-'+k);if(v)return v}catch{}try{return JSON.parse(name||'{}')[k]}catch{}},set(k,v){try{localStorage.setItem('slekt-'+k,v)}catch{}try{const o=JSON.parse(name||'{}');o[k]=v;name=JSON.stringify(o)}catch{name=JSON.stringify({[k]:v})}}};
+const root=document.documentElement;root.dataset.mode=PREF.get('mode')||'light'; // light unless dark is chosen
+// Who stands in the middle. Brothers and sisters share every ancestor (n = 1); a parent (n = 2 or 3) stands at the foot of their own half. A link ending in #<k> makes the choice.
+const WHOS=Object.fromEntries(FAM.people.map(p=>[p.k,p.name])),s_=n=>{for(const[r,w]of LG.genitive)if(RegExp(r,'i').test(n))return n.replace(RegExp(r,'i'),x=>w.includes('*')?w.replace('*',x):x+w);return n},og=a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+' '+LG.and+' '+a.at(-1);
+const ME={og,kids:FAM.children||FAM.people.filter(p=>p.n===1).map(p=>p.name),eier(h,bare){const n=FAM.parents[h===3?'mother':'father'];return n},
+  get barna(){return this.kids.length>1?`{{t:the_children_replace}}`:this.kids[0]},
+  set(k){const p=FAM.people.find(q=>q.k===k);this.k=k;this.first=p.name;this.full=p.full||p.name;this.gen=p.name;this.root=p.n;this.all=this.root===1?this.first:og([this.eier(2,1),this.eier(3,1)]);
+  const h=document.querySelector('header .home span'),m=document.getElementById('meg');if(h)h.textContent=OF(this.gen,{{s:tree_word}});if(m){m.querySelector('i').textContent=p.name[0];m.querySelector('b').textContent=this.first}},
+  half(n){return n<2?1:n>>Math.floor(Math.log2(n)+1e-9)-1},down(n){return this.root===1?this.first:this.eier(this.half(n),1)}};
+const known=k=>Object.hasOwn(WHOS,k||''),choose=k=>{PREF.set('hvem',k);ME.chosen=true;ME.set(k)};
+const byLink=()=>{const k=decodeURIComponent(location.hash.slice(1));if(!known(k))return;choose(k);history.replaceState(null,'','#tree');return k};
+ME.chosen=known(PREF.get('hvem'));ME.set(ME.chosen?PREF.get('hvem'):FAM.default);byLink();
+</script>
+</head><body>
+<header><a class="home" href="#tree"><img src="icon.png" width="34" height="34" alt=""><span>{{t:family_tree}}</span></a><button id="find" aria-label="{{t:search_for_a_person}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"/></svg><span>{{t:search}}</span></button>
+<nav aria-label="{{t:pages}}"><a href="#tree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0M7.5 18a4.500 4.500 0 0 1 9 0M12 9v4.500M5.600 11.600l3.200 3.200M18.400 11.600l-3.200 3.200"/></svg><span>{{t:tree}}</span></a><a href="#stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>{{t:stories}}</span></a><a href="#people"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20a6.500 6.500 0 0 1 13 0M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg><span>{{t:people}}</span></a><a href="#places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span>{{t:map}}</span></a><a class=m href="#photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2.500-2.500L20 17M15.500 9.500h.01"/></svg><span>{{t:photos}}</span></a><a class=m href="#graphs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>{{t:graphs}}</span></a><a class=m href="#famous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700 9.600 9z"/></svg><span>{{t:known}}</span></a><hr><a class=m href="#sure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 7.800-8 9-4.500-1.200-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><span>{{t:how_sure}}</span></a><a class=m href="#remember"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span>{{t:do_you_remember}}</span></a><button id="merk" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>{{t:more}}</span></button></nav>
+<button id="meg" data-hvem aria-label="{{t:change_who_stands_in}}"><i></i><span><b></b><small>{{t:change_person}}</small></span></button><div class="sett"><button id="mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M5 19l1.700-1.700M17.300 6.700L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><span></span></button></div></header>
+<main id="view" tabindex="-1"><p class="soft">{{t:opening_the_family_tree}}</p></main>
+<dialog id="hvem" aria-labelledby="hvemt"></dialog>
+<dialog id="mer" aria-label="{{t:more_pages}}"></dialog>
+<dialog id="finder" aria-label="{{t:search_for_a_person}}"><form method="dialog"><input id="fq" type="search" placeholder="{{t:name_place_or_word}}" aria-label="{{t:search}}" autocomplete="off"><button aria-label="{{t:close_search}}">{{t:close}}</button></form><ul id="fr"></ul></dialog>
+<dialog id="box" aria-label="{{t:picture}}"><div class="stage"><img id="bi" alt=""></div><div class="cap" id="bc"></div><div class="ctl"><button id="bp" aria-label="{{t:previous_picture}}">←</button><button id="bz">{{t:zoom_in}}</button><button id="bn" aria-label="{{t:next_picture}}">→</button><button id="bx">{{t:close}}</button></div></dialog>
+<script>
+const mode=document.getElementById('mode');
+const dark=()=>root.dataset.mode==='dark';
+const say=()=>{const d=dark();root.classList.toggle('isdark',d);mode.setAttribute('aria-label',d?{{s:use_light_colours}}:{{s:use_dark_colours}});mode.title=mode.getAttribute('aria-label');mode.querySelector('span').textContent=d?{{s:light}}:{{s:dark}}};
+ME.set(ME.k);
+mode.onclick=()=>{const m=dark()?'light':'dark';root.dataset.mode=m;PREF.set('mode',m);say();dispatchEvent(new Event('farger'))};say();
+for(const f of ['art','visuals','graphs','map','app']){const s=document.createElement('script');s.src=f+'.js';s.async=false;document.body.append(s)}
+</script>
+</body></html>
