@@ -14,7 +14,7 @@ Researches a family's ancestors in any country, and publishes them as a private 
 
 ## Install
 
-**claude.ai:** download `family-tree.skill` from [Releases](../../releases), and upload it where you manage your skills. A project is the best place to use it, since the work grows.
+**claude.ai:** download [family-tree.skill](family-tree.skill), and upload it where you manage your skills. A project is the best place to use it, since the work grows.
 
 **Claude Code:** copy the `family-tree` folder to `~/.claude/skills/`.
 
