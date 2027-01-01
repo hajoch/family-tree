@@ -1,26 +1,19 @@
 # Work plan, threads and cost
 
-Contents: Why the work is split · Rules that keep it cheap · Phases · Brief for a thread
-
-## Why the work is split
-
-This method comes from a real tree of about 1,000 ancestors. It cost several times what it should have, and most of that was *context*: a few long conversations that grew huge and re-read everything at every step. One small message to a large thread that had been idle for an hour cost as much as a whole small job.
-
-So: **many short threads that end, and files that carry the knowledge between them.** Nothing of value may exist only in a conversation.
+In the tree this method comes from, most of the cost was a few long conversations re-reading themselves. One small message to a large, idle thread cost as much as a whole small job. So use many short threads that end, and let files carry the knowledge between them.
 
 ## Rules that keep it cheap
 
-- **One job, one thread, then stop.** A job is one grandparent's branch in one band of generations, or one kind of work. Stop at roughly 100,000 tokens or when the brief is done. If work remains, write what is left in `leads/` and let a new thread take it.
+- **One job, one thread, then stop.** A job is one grandparent's branch in one band of generations, or one kind of work. Stop at roughly 100,000 tokens or when the brief is done.
 - **Never wake an old thread for a small thing.** A corrected date or a new picture goes to a new thread with a three-line brief.
 - **Look up, do not print.** Use `python3 site/check.py --find 23`, `--branch 4` and `grep`. Never print a whole people file, census page or newspaper page when ten lines will do.
-- **Write as you go.** Save after every person or source. A thread that dies should lose minutes.
+- **Write as you go.** Save after every person or source.
 - **Own your files.** Each thread writes only files with its own ending (`people-mother.json`, `cards-mother.md`). The build joins them.
 - **Batch the site.** Research threads do not build or publish. One site thread does it at the milestones below.
-- **No status messages without news.** No scheduled checks unless asked.
 - **One language on the site.** A translated copy doubles the work of every later change.
-- **Pictures cost.** Look at one contact sheet, not twenty screenshots. Crop a scan to the lines you need.
+- **Pictures cost.** Look at one contact sheet, not twenty screenshots, and crop scans.
 
-If you cannot start threads yourself, say which ones to open and give the ready-made brief for each. Without threads, do the jobs one after another, in a new conversation for each, with the same files. Use subagents only if the user has agreed to them.
+If you cannot start threads yourself, say which ones to open and give the ready-made brief for each. Use subagents only if the user has agreed to them.
 
 ## Phases
 
@@ -43,7 +36,7 @@ Phases 4 and 5 can overlap. Two or three threads at once is a good pace, but onl
 
 ## Brief for a thread
 
-The new thread has read nothing, so the brief replaces the history. Under a page:
+Under a page:
 
 ```
 Job: <one sentence, e.g. "Near family behind the father's mother (no. 5): 5, 10, 11, 20–23 and all siblings">
@@ -57,4 +50,4 @@ Be persistent: at least four kinds of sources before anything is closed. Do not 
 At the end: write what is left in leads/, and answer with the most important finds in five sentences.
 ```
 
-How long to go on is in "Be persistent" in SKILL.md. Copy the lines that matter into the brief, because the thread may not have the skill.
+The thread may not have the skill, so copy the lines that matter from "Be persistent" in SKILL.md.

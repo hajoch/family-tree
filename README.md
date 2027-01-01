@@ -2,11 +2,11 @@
 
 Researches a family's ancestors in any country, and publishes them as a private family website: a fan chart, a page for each person with stories and photos, a map with journeys, graphs, and a source behind every claim.
 
-![Example with an invented family](docs/example.jpg)
+![A half-circle fan chart titled "One family, traced back to around 1500": 981 ancestors across 17 generations](docs/slektstre-showcase-poster.jpg)
 
 ## What it does
 
-- Asks the family the questions that help most, first. "I don't know" is a useful answer.
+- Starts with a few short questions about what the family already knows.
 - Finds the archives of the countries the family comes from, and writes a short guide to them. A guide to Norway is included.
 - Splits the work into many small threads, which keeps the cost down.
 - Marks every link in the tree as confirmed, probable or a guess, and lists what is still missing.
@@ -32,4 +32,4 @@ The site is private until you share it. For living people it shows the year of b
 
 ## Licence
 
-MIT. The names in the examples are invented.
+MIT. The picture above is from a real tree, without the names of living people. The names in the skill's own examples are invented.

@@ -1,7 +1,5 @@
 # Norway
 
-Contents: [First stop](#first-stop-by-question) · [Names and farms](#names-and-farms) · [Digitalarkivet](#digitalarkivet) · [Closed periods](#closed-periods) · [After 1920](#after-1920) · [National Library](#the-national-library-nbno) · [Farms](#farms-and-places) · [Sea and war](#sea-and-war) · [Work](#work-and-firms) · [Emigrants](#emigrants) · [Pictures](#pictures) · [Words](#words-to-know)
-
 ## First stop by question
 
 | You want | Look in |
@@ -17,19 +15,16 @@ Contents: [First stop](#first-stop-by-question) · [Names and farms](#names-and-
 
 ## Names and farms
 
-- Fixed surnames became law in 1923. Before that: first name + patronymic (Olsen, Olsson, Olsdatter, Olsdtr.) + the farm where they lived. **The farm name is an address:** it changes when people move, so the same person may be Olsen, Haugen and Lid. A woman keeps her patronymic when she marries.
-- The first son was often named after the father's father, the second after the mother's father, and girls the same way. It is a hint, not a proof.
-- Try spellings: Gunhild/Gunnild, Kristen/Christen, aa/å, ch/k, w/v, -sen/-son/-søn, and farms written as they sound.
-- The same name twice in one parish is normal. Tell people apart by farm, birth date and spouse.
+- **The farm name is an address:** it changes when people move, so the same person may be Olsen, Haugen and Lid. Fixed surnames became law in 1923.
+- Tell namesakes in a parish apart by farm, birth date and spouse. Naming after grandparents is a hint, not a proof.
 
 ## Digitalarkivet
 
-digitalarkivet.no is free, with a permanent id for each person and page. Cite it. The National Archives is now called **Nasjonalarkivet** (before: Arkivverket, Riksarkivet).
+Cite the permanent id of the person or page. The National Archives is now called **Nasjonalarkivet** (before: Arkivverket, Riksarkivet).
 
-- **Censuses with names:** 1801, 1865, 1875, 1885 (towns), 1891, 1900, 1910, 1920. Some are scans only, so browse the pages. 1801 has ages; 1910 has birth dates.
+- **Censuses:** 1910 has birth dates, 1801 only ages. Some are scans only, so browse the pages.
 - **Older lists:** manntall 1663–1666 (men and boys, rural) and 1701 (lost for much of the south and east), koppskatt 1645, matrikkel 1647, 1723, 1838, 1886.
-- **Church books:** baptised, confirmed, married, buried, moved in and out. There are two, ministerialbok and klokkerbok: when one is missing or illegible, try the other. Confirmation gives parents and birth date from about 1814. Search transcriptions first, then read the scan.
-- **Also:** skifte, pantebøker (deeds), emigration protocols from the ports, military rolls, crew lists, school and poor relief records, fire insurance.
+- **Church books:** there are two, ministerialbok and klokkerbok. When one is missing or illegible, try the other. Confirmation gives parents and birth date from about 1814.
 - **Search:** first name + birth year ± 2 + municipality, without the surname. Use `*`. Then sort by place.
 
 ## Closed periods
@@ -45,7 +40,7 @@ They move every year, so check. Baptisms are closed about 100 years, marriages 6
 
 ## The National Library (nb.no)
 
-Nearly all Norwegian books, newspapers and magazines, searchable word by word. After 1880 it often gives more than all other sources together.
+After 1880 it often gives more than all other sources together.
 
 **Search without opening anything.** Works from anywhere and shows where the words are:
 
@@ -53,7 +48,6 @@ Nearly all Norwegian books, newspapers and magazines, searchable word by word. A
 - Inside one item: `https://api.nb.no/catalog/v1/items/<id>/contentfragments?q=<words>`.
 - Try `"Knut Lidtun"`, `"K. Lidtun"`, `"Lidtun, Knut"`, `"fru Lidtun"`, `"Lidtuns Snekkerverksted"`.
 - `?page=` in a link counts scanned pages from 0, so it is usually one or two more than the printed number. Check once per book and write it as `offset` in family.json. Cite the printed page.
-- Many books have nearly the same title. Check volume, year and author.
 
 **Reading.** Some items are open to all, many books open only from a Norwegian address, and newer newspapers need *utvidet tilgang* (extended access):
 
@@ -64,7 +58,7 @@ Nearly all Norwegian books, newspapers and magazines, searchable word by word. A
 
 ## Farms and places
 
-- **Bygdebøker**, farm and family histories for nearly every rural municipality, mostly at nb.no. The most productive source before 1800. Read the preface for abbreviations. The farm's page gives holders and children, with numbers that lead to the next farm.
+- **Bygdebøker**, farm and family histories for nearly every rural municipality, mostly at nb.no. The most productive source before 1800.
 - lokalhistoriewiki.no, historielag pages and yearbooks. O. Rygh, *Norske Gaardnavne*, for old spellings.
 - norgeskart.no for positions, historical maps from Kartverket for vanished farms, norgeibilder.no for old aerial photos.
 
@@ -80,15 +74,11 @@ Nearly all Norwegian books, newspapers and magazines, searchable word by word. A
 
 ## Emigrants
 
-- Emigration protocols (Digitalarkivet), then Ellis Island, US censuses, Find a Grave, the Norwegian American Genealogical Center. Norwegian-American newspapers at Chronicling America and nb.no.
-- Olsen from Haugen becomes Haugen, Hogan or Olson. Search by birth date and parish. The 1910 census in Norway asks about stays in America, so look for those who came home.
+- Emigration protocols (Digitalarkivet), then the Norwegian American Genealogical Center. Norwegian-American newspapers at Chronicling America and nb.no.
+- Search by birth date and parish, since names changed. The 1910 census in Norway asks about stays in America, so look for those who came home.
 
 ## Pictures
 
 digitaltmuseum.no, county photo archives, Marcus (University of Bergen), Widerøe's aerial photos of farms (often in local libraries), bygdebøker, school and club books.
 
 **Map service:** Kartverket's open topographic tiles, credit "© Kartverket".
-
-## Words to know
-
-husmann (cotter) · føderåd, kår (the old couple's pension from the farm) · skifte (probate) · lagrettemann (juror) · bruker (holder of a farm) · bygsel (lease) · fadder (godparent) · ektefødt, uekte (born in, outside marriage) · tjener, dreng, taus (servants) · losjerende (lodger). Explain such words on the site the first time.

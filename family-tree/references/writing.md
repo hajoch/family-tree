@@ -1,25 +1,14 @@
 # Writing the pages
 
-All text a reader sees is in the family's language. Place names and quotes keep their own spelling. The reader is an aunt with a phone. She wants to meet people, not records.
+The reader is an aunt with a phone. She wants to meet people, not records.
 
-## Voice
-
-- Short, warm, exact sentences. One idea in each. Concrete things: what they built, wore, sold, owed, sang.
-- Open with the person in a scene or a fact that only fits them, never "X was born in ... as the son of ...". The fact row under the name has the dates.
-- Tell it in order of time, with `###` headings that say what happens ("The shop on the corner"), not "Working life".
-- Add the time around them: what a week's wage bought, what the street looked like, who came along the road. One or two sentences, with a source.
-- Let sources speak in short quotes, and translate them if the family does not read the language.
-- Say how we know, lightly: "The newspaper writes", "This is a family memory". Memories are credited, with a name if they agree.
-- When something is uncertain, say it once in the same sentence ("probably", "may have been") and why.
-- Explain old words the first time.
-- End on something, not on a summary.
-
-## Not on the pages
-
-- Notes about the search ("we have not found", "needs to be checked"). They go in `leads/`.
-- Praise and filler ("a rich and eventful life", "a true pioneer"), long dashes, lists of three adjectives, "not only ... but also".
-- A cause of death without a source. Guesses about feelings.
-- Living people's addresses, full birth dates, health and conflicts.
+- Short, warm, exact sentences. Concrete things: what they built, wore, sold, owed, sang.
+- Open with a scene or a fact that only fits this person, never "X was born in ... as the son of ...". The fact row under the name has the dates.
+- `###` headings say what happens ("The shop on the corner"), not "Working life".
+- Add the time around them: what a week's wage bought, who came along the road. One or two sentences, with a source.
+- Say how we know, lightly: "The newspaper writes", "This is a family memory". Name the person if they agree.
+- When something is uncertain, say it once, in the same sentence.
+- No praise or filler ("a rich and eventful life"), no long dashes, no guesses about feelings, no closing summary.
 
 ## Length
 
@@ -30,7 +19,7 @@ All text a reader sees is in the family's language. Place names and quotes keep 
 | Generation 4 (16–31) | 150–500 | 1–3 |
 | Further back | only when there is a story: 60–300 | when it fits |
 
-Nobody needs padding. Without a story, facts and a timeline are enough.
+Without a story, facts and a timeline are enough. Do not pad.
 
 ## Example (invented)
 
@@ -62,6 +51,4 @@ Ten to thirty cards, the best only. A title that makes you want to read ("Twelve
 
 The tour **Start here** has about ten of them, near generations first, each with a picture and a button to the page or the map.
 
-## Read it once more
-
-Read every page for the near family as the aunt would. Cut the sentence that shows how hard you searched. Check that each number has a reference and each reference has a source.
+Read every page for the near family once more as the aunt would, and cut the sentences that show how hard you searched.

@@ -1,13 +1,10 @@
 # Research method
 
-Contents: Order that works · When is a link confirmed? · Common traps · The ladder for a stuck line · Logging · Sensitive finds
-
 ## Order that works
 
-1. **Family knowledge**, then the newest open census or population register and backwards, then birth, baptism and marriage records to prove each link, then local and family histories to go far back quickly, then newspapers for the life.
-2. **Skeleton before depth.** Five generations of names, dates and places tell you which parishes, books and newspapers matter. Then go deep on the near ones.
-3. **Whole households, never lone names.** Read everybody at the address: siblings, lodgers, the old couple in the back room. Siblings prove the parents, and they have stories too.
-4. **Then the life.** For each of the nearest 14 people: birth, school, religious ceremonies, move, work, marriage, homes, children, war, clubs, business, round birthdays, death, obituary, grave.
+1. **Skeleton before depth.** Five generations of names, dates and places show which parishes, books and newspapers matter.
+2. **Whole households, never lone names.** Siblings prove the parents, and have stories too.
+3. **Then the life** of each of the nearest 14 people: school, work, homes, war, clubs, business, round birthdays, obituary, grave.
 
 ## When is a link confirmed?
 
@@ -18,46 +15,41 @@ Contents: Order that works · When is a link confirmed? · Common traps · The l
 | `book` | Stands only in one compiled book or tree that could not be checked. |
 | `guess` | A working theory. Dashed on the site. |
 
-A line is no surer than its weakest link. Find sources for the weak links *nearest* the middle first, since they carry everybody behind them.
+Strengthen the weak links *nearest* the middle first, since they carry everybody behind them.
 
 **Identifiers:** full name, exact birth date, parents, spouse, home, occupation, siblings, godparents or witnesses. A name plus a rough age is one identifier, not two.
 
-## Common traps
+## Traps that cost time
 
-- **Namesakes.** Two people with the same name in one parish is the normal case. Before you attach a newspaper item, a ship or a photo to a person, look for the rival: search the name in the census for the whole district. Write the rival in `leads/clues-*.md` so the next thread does not fall in too.
-- **A search hit is not evidence.** It shows that the words stand somewhere on the page, perhaps in different notices. Read the page.
-- **Transcriptions and OCR lie.** 1 and 7, 3 and 8, u and n. Look at the image when a date matters.
-- **Surnames are not always fixed.** They may be patronymics, farm names, translated at the border, or respelt by each clerk. Learn the naming rules of the place before you search.
-- **Borders and place names move.** One village can have had three countries and three names, with the records in the archive of any of them. Search by the name used that year.
-- **Calendars.** Julian and Gregorian, church feasts, Jewish, Islamic, Japanese era years, and ages counted from one. Copy what it says and convert beside it.
-- **Reused names.** When a child died, the next one often got the name. Check deaths before you choose the birth.
+- **Namesakes.** Two people with the same name in one parish is the normal case. Before you attach a newspaper item, a ship or a photo, search the name in the census for the whole district. Write the rival in `leads/clues-*.md` so the next thread does not fall in too.
+- **Search hits.** The words may stand in different notices on the same page. Read the page, and look at the scan when a date matters.
 - **Page numbers.** The page in the viewer is not the printed page. Cite the printed one.
-- **The exciting version.** The ship "must have been" the famous one. If no source places the person there, leave it out or say who guesses.
-- **Copied trees.** Online trees are clues to search from, never the source. Ten that agree have usually copied one.
-- **Royal lines.** Links into medieval nobility are nearly always wishful. Require a sourced article, and label the link by its worst step.
+- **The exciting version.** The ship "must have been" the famous one. If no source places the person there, leave it out.
+- **Copied trees.** Online trees are clues, never the source. Ten that agree have usually copied one.
+- **Royal lines.** Require a sourced article, and label the link by its worst step.
 
 ## The ladder for a stuck line
 
-Try these in turn, and log each with the years covered. Four kinds must be tried before an end in generations 1–7 is closed.
+Log each step with the years covered.
 
-1. Other spellings, wildcards, other alphabets and transliterations. Only first name + birth year + place. Only the place, without a name.
-2. The household before and after: next census, neighbouring district, records of moving in and out.
-3. The siblings: their baptisms, marriages, deaths and probate may name the parents.
-4. Godparents and witnesses: the same aunts and uncles return at every ceremony.
-5. Marriage and death records, which often give parents, birthplace and age.
-6. Probate and wills of parents, grandparents, unmarried siblings and childless uncles: they list heirs and where they live.
-7. Land: deeds, leases, tax rolls, valuations, notaries.
-8. Local and farm histories, for the place, its neighbours *and* the spouse's place. Read the index.
-9. Military, court, school, guild, passport, naturalisation, poor relief and passenger records.
-10. People: the local history society, regional forums and genealogy groups. Draft the question, and let the user post it.
+1. Other spellings and wildcards. First name + birth year + place. The place without a name.
+2. The household before and after, neighbouring districts, moves in and out.
+3. The siblings' baptisms, marriages, deaths and probate.
+4. Godparents and witnesses.
+5. Marriage and death records.
+6. Probate of parents, grandparents, unmarried siblings and childless uncles.
+7. Land, tax and notary records.
+8. Local and farm histories, for the place, its neighbours *and* the spouse's place.
+9. Military, court, school, guild, passport, poor relief and passenger records.
+10. Local history societies and genealogy groups. Draft the question, and let the user post it.
 
 ## Logging
 
 - Line ends up to generation 7: `leads/ends-<branch>.md`, one line each, format in the file.
 - Doubts and rivals: `leads/clues-<branch>.md`. Things only on paper or behind a person: `leads/waiting.md`.
-- Never on the pages the family reads. A page tells what we know and does not apologise for what we did not find.
+- Never on the pages the family reads.
 
-**Siblings.** For generations 2–5 list all children of each couple in `data/children-<branch>.json`. They make the family recognisable to cousins, they prove links, and they are cheap to find while the register is open.
+**Siblings.** For generations 2–5 list all children of each couple in `data/children-<branch>.json`.
 
 **Known people.** Include only somebody the family has heard of or would be glad to hear about, with a documented line. Show the shared ancestors and the weakest link.
 

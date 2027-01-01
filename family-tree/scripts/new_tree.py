@@ -31,7 +31,7 @@ write("site/content/family.json", {"title": a.title or lang.get("family_tree", "
     "people": [{"k": key(s), "n": n, "name": s, "full": f} for n, s, f in [(1, short, a.person)] + [(n, first(x), x) for n, _, x in parents]],
     "parents": call, "sides": call, **({"family_name_first": True} if a.family_name_first else {}), "areas": [], "regions": [], "books": {}, "questions": []})
 write("site/content/map.json", {})
-write("answers.md", "# Answers from the family\n\nIn their own words, with who answered and when. \"I don't know\" is written down too: it is a gap to search in.\nThe questions are in guides/opening-questions.md.\n")
+write("answers.md", "# Answers from the family\n\nIn their own words, with who answered and when. \"I don't know\" is written down too: it is a gap to search in.\n")
 write("START.md", f"""# Start here
 
 The family tree of {a.person}. Read this page, then only the files your job needs. Do not read old threads or whole data files.

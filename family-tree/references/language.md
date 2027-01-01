@@ -3,7 +3,7 @@
 `site/language/` holds one file per language. English (`en.json`) and Norwegian (`nb.json`) are ready. For any other language, do this once, early, before the first build:
 
 1. Copy `en.json` to `<code>.json` (`de`, `es`, `pl`, `ar` ...) and set `"language"` in `content/family.json`.
-2. Translate the values, never the keys. Keep every `${...}`, `<b>` and other code exactly as it is, and move it to where the sentence needs it. If a word inside `${...}` stands between quote marks, it is text: translate it too. Use the words a family would use, not official ones.
+2. Translate the values, never the keys. Keep every `${...}`, `<b>` and other code exactly as it is, and move it to where the sentence needs it. If a word inside `${...}` stands between quote marks, it is text: translate it too. Use everyday words.
 3. Fill in the grammar part at the top:
 
 | Key | What |
